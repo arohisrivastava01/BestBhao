@@ -33,6 +33,9 @@ app.innerHTML = `
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
     </section>
   </main>
+  <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="dialog-title">
+    <div id="compare-content"></div>
+  </dialog>
   <footer class="site-footer"><span>Good finds. Better prices.</span><span>Prices shown are illustrative and may vary by store.</span></footer>
 `;
 
