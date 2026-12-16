@@ -65,6 +65,11 @@ document.querySelector("#store-select").addEventListener("change", event => {
   renderCatalog();
 });
 
+document.querySelector("#saved-filter").addEventListener("click", event => {
+  filters.savedOnly = !filters.savedOnly;
+  renderCatalog();
+});
+
 document.querySelector(".search-form").addEventListener("submit", event => {
   event.preventDefault();
   filters.query = document.querySelector("#product-search").value.trim();
