@@ -8,7 +8,8 @@ const app = document.querySelector("#app");
 app.innerHTML = `
   <header class="site-header">
     <a class="brand" href="#" aria-label="BestBhao home">
-      <img class="brand-mark" src="assets/brand/bestbhao-mark.png" alt="" aria-hidden="true" width="44" height="44" /> bestbhao<span class="brand-dot">.</span>
+      <img class="brand-mark" src="assets/brand/bestbhao-mark.png" alt="" aria-hidden="true" width="44" height="44" />
+      <span class="brand-name">BestBhao</span><span class="brand-dot" aria-hidden="true">.</span>
     </a>
     <span class="header-note">India's smarter price finder</span>
   </header>
