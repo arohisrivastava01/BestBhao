@@ -1,5 +1,6 @@
 import { products } from "./products.js";
 import { productCard } from "./product-card.js";
+import { getLowestOffer, getSavings } from "./pricing.js";
 
 export const filters = { query: "", category: "All", sort: "popular" };
 const categories = ["All", "Skincare", "Makeup", "Fashion", "Tech"];
@@ -17,8 +18,8 @@ export function renderCatalog() {
     const matchesText = !query || `${product.name} ${product.detail} ${product.category}`.toLocaleLowerCase().includes(query);
     return matchesText && (filters.category === "All" || product.category === filters.category);
   });
-  if (filters.sort === "price-low") matches.sort((a, b) => a.offers.reduce((m, o) => Math.min(m, o[1]), Infinity) - b.offers.reduce((m, o) => Math.min(m, o[1]), Infinity));
-  if (filters.sort === "savings") matches.sort((a, b) => (b.mrp - Math.min(...b.offers.map(offer => offer[1]))) - (a.mrp - Math.min(...a.offers.map(offer => offer[1]))));
+  if (filters.sort === "price-low") matches.sort((a, b) => getLowestOffer(a)[1] - getLowestOffer(b)[1]);
+  if (filters.sort === "savings") matches.sort((a, b) => getSavings(b) - getSavings(a));
 
   document.querySelector("#result-count").textContent = `${matches.length} ${matches.length === 1 ? "find" : "finds"}`;
   document.querySelector("#results-title").textContent = filters.query ? `Results for “${filters.query}”` : "Popular right now";
