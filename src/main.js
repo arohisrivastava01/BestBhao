@@ -64,3 +64,11 @@ document.querySelector(".search-hint").addEventListener("click", event => {
   filters.query = button.textContent;
   renderCatalog();
 });
+
+document.querySelector("#product-grid").addEventListener("click", event => {
+  if (!event.target.closest(".clear-filters")) return;
+  filters.query = "";
+  filters.category = "All";
+  document.querySelector("#product-search").value = "";
+  renderCatalog();
+});
