@@ -1,0 +1,35 @@
+const app = document.querySelector("#app");
+
+app.innerHTML = `
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="BestBhao home">
+      <span class="brand-mark">b</span> bestbhao<span class="brand-dot">.</span>
+    </a>
+    <span class="header-note">India's smarter price finder</span>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">LESS SCROLLING. MORE SAVING.</p>
+      <h1>Your next great find,<br /><span>at the right price.</span></h1>
+      <p class="hero-copy">Compare prices across your favourite stores and find the best deal in a blink.</p>
+      <form class="search-form" role="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="product-search" type="search" placeholder="Search skincare, sneakers, and more..." autocomplete="off" />
+        <button type="submit">Find best price <span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="search-hint">Try <button class="hint-query" type="button">sunscreen</button>, <button class="hint-query" type="button">serum</button>, or <button class="hint-query" type="button">sneakers</button></p>
+    </section>
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">HANDPICKED FOR YOU</p><h2 id="results-title">Popular right now</h2></div>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div class="toolbar">
+        <div class="category-list" id="category-list" aria-label="Filter by category"></div>
+        <label class="sort-control">Sort by <select id="sort-select"><option value="popular">Popular</option><option value="price-low">Price: low to high</option><option value="savings">Biggest savings</option></select></label>
+      </div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>Good finds. Better prices.</span><span>Prices shown are illustrative and may vary by store.</span></footer>
+`;
