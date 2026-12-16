@@ -1,4 +1,4 @@
-import { renderCatalog } from "./catalog-view.js";
+import { filters, renderCatalog } from "./catalog-view.js";
 
 const app = document.querySelector("#app");
 
@@ -37,3 +37,15 @@ app.innerHTML = `
 `;
 
 renderCatalog();
+
+document.querySelector("#category-list").addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+  filters.category = button.dataset.category;
+  renderCatalog();
+});
+
+document.querySelector("#sort-select").addEventListener("change", event => {
+  filters.sort = event.target.value;
+  renderCatalog();
+});
