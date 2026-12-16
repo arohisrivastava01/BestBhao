@@ -1,8 +1,9 @@
 import { products } from "./products.js";
 import { productCard } from "./product-card.js";
 import { getLowestOffer, getSavings } from "./pricing.js";
+import { isFavorite } from "./favorites.js";
 
-export const filters = { query: "", category: "All", store: "all", sort: "popular" };
+export const filters = { query: "", category: "All", store: "all", sort: "popular", savedOnly: false };
 const categories = ["All", "Skincare", "Makeup", "Fashion", "Tech"];
 
 export function renderCatalog() {
@@ -18,12 +19,15 @@ export function renderCatalog() {
     const matchesText = !query || `${product.name} ${product.detail} ${product.category}`.toLocaleLowerCase().includes(query);
     const matchesCategory = filters.category === "All" || product.category === filters.category;
     const matchesStore = filters.store === "all" || product.offers.some(([store]) => store === filters.store);
-    return matchesText && matchesCategory && matchesStore;
+    return matchesText && matchesCategory && matchesStore && (!filters.savedOnly || isFavorite(product.id));
   });
   if (filters.sort === "price-low") matches.sort((a, b) => getLowestOffer(a)[1] - getLowestOffer(b)[1]);
   if (filters.sort === "savings") matches.sort((a, b) => getSavings(b) - getSavings(a));
 
   document.querySelector("#result-count").textContent = `${matches.length} ${matches.length === 1 ? "find" : "finds"}`;
+  const savedFilter = document.querySelector("#saved-filter");
+  savedFilter.classList.toggle("active", filters.savedOnly);
+  savedFilter.setAttribute("aria-pressed", String(filters.savedOnly));
   document.querySelector("#results-title").textContent = filters.query ? `Results for “${filters.query}”` : "Popular right now";
   document.querySelector("#product-grid").innerHTML = matches.length
     ? matches.map(productCard).join("")
