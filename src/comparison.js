@@ -1,5 +1,26 @@
 import { getLowestOffer, formatPrice, storeSearchUrl } from "./pricing.js";
 
+function priceHistory(product) {
+  const values = product.history;
+  const minimum = Math.min(...values);
+  const maximum = Math.max(...values);
+  const spread = maximum - minimum || 1;
+  const points = values.map((value, index) => {
+    const x = index * 240 / (values.length - 1);
+    const y = 52 - (value - minimum) / spread * 42;
+    return `${x},${y}`;
+  }).join(" ");
+  return `
+    <section class="history-section" aria-label="Illustrative six-month price history">
+      <div class="history-heading"><strong>Price trend</strong><span>Sample · past 6 months</span></div>
+      <svg class="history-chart" viewBox="0 0 240 60" role="img" aria-label="Sample prices trending from ${formatPrice(values[0])} to ${formatPrice(values[values.length - 1])}">
+        <polyline points="${points}" fill="none" stroke="#92b51d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <div class="history-labels"><span>6 months ago · ${formatPrice(values[0])}</span><span>Now · ${formatPrice(values[values.length - 1])}</span></div>
+    </section>
+  `;
+}
+
 export function comparisonContent(product) {
   const [bestStore, bestPrice] = getLowestOffer(product);
   const offers = [...product.offers].sort((a, b) => a[1] - b[1]);
@@ -19,6 +40,7 @@ export function comparisonContent(product) {
         </div>
       `).join("")}
     </div>
+    ${priceHistory(product)}
     <p class="price-disclaimer">Prices are sample listings for comparison and may change. Check the retailer for the latest price and availability.</p>
   `;
 }
