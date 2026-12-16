@@ -1,3 +1,5 @@
+import { renderCatalog } from "./catalog-view.js";
+
 const app = document.querySelector("#app");
 
 app.innerHTML = `
@@ -33,3 +35,5 @@ app.innerHTML = `
   </main>
   <footer class="site-footer"><span>Good finds. Better prices.</span><span>Prices shown are illustrative and may vary by store.</span></footer>
 `;
+
+renderCatalog();
