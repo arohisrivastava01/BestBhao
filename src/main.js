@@ -44,7 +44,11 @@ app.innerHTML = `
   <dialog class="compare-dialog" id="compare-dialog" aria-labelledby="dialog-title">
     <div id="compare-content"></div>
   </dialog>
-  <footer class="site-footer"><span>Good finds. Better prices.</span><span>Prices shown are illustrative and may vary by store.</span></footer>
+  <footer class="site-footer">
+    <span class="footer-brand"><img src="assets/brand/bestbhao-mark.png" alt="" aria-hidden="true" width="28" height="28" /><strong>BestBhao</strong></span>
+    <span>Good finds. Better prices.</span>
+    <span>Prices shown are illustrative and may vary by store.</span>
+  </footer>
 `;
 
 renderCatalog();
