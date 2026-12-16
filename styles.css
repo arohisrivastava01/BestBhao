@@ -526,6 +526,28 @@ button {
   font-weight: 700;
 }
 
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.favorite-button {
+  width: 27px;
+  height: 27px;
+  border: 1px solid #eeefe9;
+  border-radius: 50%;
+  background: #fff;
+  color: #a4a79f;
+  font-size: 13px;
+}
+
+.favorite-button.is-favorite {
+  border-color: #f2dce0;
+  background: #fff4f5;
+  color: #d34d66;
+}
+
 .rating > span:first-child {
   color: #e8ad28;
 }
