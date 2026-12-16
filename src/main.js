@@ -18,7 +18,7 @@ app.innerHTML = `
       <p class="hero-copy">Compare prices across your favourite stores and find the best deal in a blink.</p>
       <form class="search-form" role="search">
         <span aria-hidden="true">⌕</span>
-        <input id="product-search" type="search" placeholder="Search skincare, sneakers, and more..." autocomplete="off" />
+        <input id="product-search" type="search" placeholder="Search skincare, sneakers, and more..." autocomplete="off" aria-label="Search products by name or category" />
         <button type="submit">Find best price <span aria-hidden="true">↗</span></button>
       </form>
       <p class="search-hint">Try <button class="hint-query" type="button">sunscreen</button>, <button class="hint-query" type="button">serum</button>, or <button class="hint-query" type="button">sneakers</button></p>
@@ -31,8 +31,8 @@ app.innerHTML = `
       <div class="toolbar">
         <div class="category-list" id="category-list" aria-label="Filter by category"></div>
         <div class="toolbar-actions">
-          <label class="sort-control">Store <select id="store-select"><option value="all">All stores</option><option>Amazon</option><option>Nykaa</option><option>Myntra</option><option>Flipkart</option><option>Tira</option></select></label>
-          <label class="sort-control">Sort by <select id="sort-select"><option value="popular">Popular</option><option value="price-low">Price: low to high</option><option value="savings">Biggest savings</option></select></label>
+          <label class="sort-control">Store <select id="store-select" aria-label="Filter by store"><option value="all">All stores</option><option>Amazon</option><option>Nykaa</option><option>Myntra</option><option>Flipkart</option><option>Tira</option></select></label>
+          <label class="sort-control">Sort by <select id="sort-select" aria-label="Sort products"><option value="popular">Popular</option><option value="price-low">Price: low to high</option><option value="savings">Biggest savings</option></select></label>
         </div>
       </div>
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
