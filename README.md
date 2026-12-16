@@ -12,6 +12,10 @@ python -m http.server 5173
 
 Then open `http://localhost:5173`.
 
+## Brand assets
+
+The supplied 768 x 768 BestBhao artwork is kept at `assets/brand/bestbhao-logo.png`. The compact price-tag mark used in the header and footer is `assets/brand/bestbhao-mark.png`; the favicon and device icons are sized variants of that mark.
+
 ## Price data
 
 Catalog offers and six-month price trends are illustrative sample data in `src/products.js`; they are not live retailer prices or availability. Store links open retailer search pages for the product name. A production service would need retailer APIs or another verified, regularly refreshed data source.
