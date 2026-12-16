@@ -96,3 +96,65 @@ button {
   color: #777b73;
   font-size: 15px;
 }
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 650px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 8px 9px 8px 20px;
+  border: 1px solid #e8e9e2;
+  border-radius: 17px;
+  background: #fff;
+  box-shadow: 0 12px 35px #25291c0d;
+}
+
+.search-form > span {
+  color: #898e83;
+  font-size: 25px;
+}
+
+.search-form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #20231f;
+  font-size: 14px;
+}
+
+.search-form input::placeholder {
+  color: #a3a69e;
+}
+
+.search-form button,
+.compare-button {
+  border: 0;
+  border-radius: 11px;
+  background: #c9ec4d;
+  color: #20231f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.search-form button {
+  height: 46px;
+  padding: 0 17px;
+}
+
+.search-hint {
+  margin-top: 15px;
+  color: #969a92;
+  font-size: 11px;
+}
+
+.hint-query {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: #5b6d2a;
+  font-size: inherit;
+  text-decoration: underline;
+}
