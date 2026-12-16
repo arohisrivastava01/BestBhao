@@ -1,4 +1,6 @@
 import { filters, renderCatalog } from "./catalog-view.js";
+import { products } from "./products.js";
+import { comparisonContent } from "./comparison.js";
 
 const app = document.querySelector("#app");
 
@@ -69,9 +71,22 @@ document.querySelector(".search-hint").addEventListener("click", event => {
 });
 
 document.querySelector("#product-grid").addEventListener("click", event => {
-  if (!event.target.closest(".clear-filters")) return;
-  filters.query = "";
-  filters.category = "All";
-  document.querySelector("#product-search").value = "";
-  renderCatalog();
+  const compareButton = event.target.closest("[data-compare]");
+  if (compareButton) {
+    const product = products.find(item => item.id === compareButton.dataset.compare);
+    if (!product) return;
+    document.querySelector("#compare-content").innerHTML = comparisonContent(product);
+    document.querySelector("#compare-dialog").showModal();
+    return;
+  }
+  if (event.target.closest(".clear-filters")) {
+    filters.query = "";
+    filters.category = "All";
+    document.querySelector("#product-search").value = "";
+    renderCatalog();
+  }
+});
+
+document.querySelector("#compare-dialog").addEventListener("click", event => {
+  if (event.target.closest(".dialog-close") || event.target === event.currentTarget) event.currentTarget.close();
 });
