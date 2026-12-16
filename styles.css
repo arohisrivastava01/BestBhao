@@ -363,3 +363,42 @@ button {
 .sand { background: #f1e9db; }
 .gold { background: #f8f0d7; }
 .slate { background: #e9edf0; }
+
+.empty-state {
+  grid-column: 1 / -1;
+  padding: 58px 20px;
+  border: 1px dashed #dfe1d7;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.empty-state > span {
+  color: #9bab63;
+  font-size: 30px;
+}
+
+.empty-state h3 {
+  margin: 8px 0;
+  font: 700 18px Manrope, sans-serif;
+}
+
+.empty-state p {
+  color: #868a81;
+  font-size: 12px;
+}
+
+.clear-filters {
+  border: 0;
+  background: transparent;
+  color: #667a27;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 0 30px;
+  border-top: 1px solid #e8e9e2;
+}
