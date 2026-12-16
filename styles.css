@@ -64,6 +64,12 @@ button {
   transform: scale(1.04);
 }
 
+.brand:focus-visible {
+  border-radius: 12px;
+  outline: 3px solid #86a900;
+  outline-offset: 4px;
+}
+
 .brand-dot {
   color: #86a900;
 }
