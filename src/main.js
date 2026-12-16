@@ -49,3 +49,18 @@ document.querySelector("#sort-select").addEventListener("change", event => {
   filters.sort = event.target.value;
   renderCatalog();
 });
+
+document.querySelector(".search-form").addEventListener("submit", event => {
+  event.preventDefault();
+  filters.query = document.querySelector("#product-search").value.trim();
+  renderCatalog();
+  document.querySelector("#results-title").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.querySelector(".search-hint").addEventListener("click", event => {
+  const button = event.target.closest(".hint-query");
+  if (!button) return;
+  document.querySelector("#product-search").value = button.textContent;
+  filters.query = button.textContent;
+  renderCatalog();
+});
