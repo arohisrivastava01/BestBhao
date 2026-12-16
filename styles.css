@@ -787,6 +787,20 @@ button {
   border-top: 1px solid #e8e9e2;
 }
 
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #20231f;
+  font: 700 12px Manrope, sans-serif;
+}
+
+.footer-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brand-mark {
     transition: none;
