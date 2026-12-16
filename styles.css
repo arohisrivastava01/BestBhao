@@ -158,3 +158,195 @@ button {
   font-size: inherit;
   text-decoration: underline;
 }
+
+.results-section {
+  padding: 32px 0 74px;
+  border-top: 1px solid #e8e9e2;
+}
+
+.section-heading,
+.toolbar,
+.best-offer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font: 700 25px Manrope, sans-serif;
+  letter-spacing: -0.8px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 5px;
+}
+
+.result-count {
+  color: #858980;
+  font-size: 12px;
+}
+
+.toolbar {
+  margin: 22px 0 20px;
+}
+
+.category-list {
+  display: flex;
+  gap: 7px;
+}
+
+.category-chip {
+  padding: 9px 14px;
+  border: 1px solid #e7e8e1;
+  border-radius: 999px;
+  background: transparent;
+  color: #6f736b;
+  font-size: 11px;
+}
+
+.category-chip.active {
+  border-color: #20231f;
+  background: #20231f;
+  color: white;
+}
+
+.sort-control {
+  color: #888c84;
+  font-size: 11px;
+}
+
+.sort-control select {
+  margin-left: 5px;
+  padding: 8px 26px 8px 10px;
+  border: 1px solid #e7e8e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #30332e;
+  font-size: 11px;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.product-card {
+  overflow: hidden;
+  border: 1px solid #e8e9e2;
+  border-radius: 15px;
+  background: #fff;
+}
+
+.product-visual {
+  position: relative;
+  display: grid;
+  width: 100%;
+  height: 168px;
+  place-items: center;
+  border: 0;
+}
+
+.product-emoji {
+  font-size: 57px;
+  filter: drop-shadow(0 8px 7px #20231f12);
+  transition: transform 160ms ease;
+}
+
+.product-visual:hover .product-emoji {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.product-category,
+.deal-label {
+  position: absolute;
+  top: 12px;
+  border-radius: 999px;
+  background: #ffffffc9;
+  color: #62675b;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.product-category {
+  left: 12px;
+  padding: 6px 9px;
+}
+
+.deal-label {
+  right: 12px;
+  padding: 6px 8px;
+  color: #526416;
+}
+
+.product-info {
+  padding: 14px;
+}
+
+.rating {
+  color: #5e6f24;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.rating > span:first-child {
+  color: #e8ad28;
+}
+
+.review-count {
+  color: #a0a39c;
+  font-weight: 400;
+}
+
+.product-info h3 {
+  min-height: 38px;
+  margin: 9px 0 3px;
+  font: 700 12px/1.5 Manrope, sans-serif;
+}
+
+.product-detail {
+  overflow: hidden;
+  margin: 0;
+  color: #92958e;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.best-offer {
+  margin-top: 14px;
+  padding: 11px 0;
+  border-top: 1px solid #f0f0eb;
+}
+
+.best-offer > div {
+  display: grid;
+  gap: 4px;
+}
+
+.best-label {
+  color: #798644;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.best-offer strong {
+  font: 800 17px Manrope, sans-serif;
+}
+
+.best-offer del {
+  color: #a2a59e;
+  font-size: 10px;
+}
+
+.compare-button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  background: #f3f5eb;
+  color: #414735;
+}
