@@ -164,6 +164,194 @@ button {
   border-top: 1px solid #e8e9e2;
 }
 
+.compare-dialog {
+  width: min(590px, calc(100% - 28px));
+  max-height: min(90vh, 780px);
+  overflow: auto;
+  padding: 26px;
+  border: 1px solid #eaebe4;
+  border-radius: 20px;
+  background: #fff;
+  color: #20231f;
+  box-shadow: 0 24px 80px #1f241d2e;
+}
+
+.compare-dialog::backdrop {
+  background: #19201680;
+  backdrop-filter: blur(3px);
+}
+
+.dialog-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.dialog-top .eyebrow {
+  margin-bottom: 7px;
+}
+
+.dialog-top h2 {
+  max-width: 430px;
+  margin: 0;
+  font: 800 21px/1.35 Manrope, sans-serif;
+  letter-spacing: -0.5px;
+}
+
+.dialog-subtitle {
+  margin: 7px 0 0;
+  color: #858980;
+  font-size: 12px;
+}
+
+.dialog-close {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f4ef;
+  color: #60645c;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.winner-banner {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 23px 0 22px;
+  padding: 15px;
+  border: 1px solid #dfe9bb;
+  border-radius: 13px;
+  background: #f5f9e9;
+}
+
+.winner-icon {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7ed9b;
+  color: #4d6512;
+  font-weight: 800;
+}
+
+.winner-banner > div {
+  display: grid;
+  flex: 1;
+  gap: 4px;
+}
+
+.winner-banner > div span {
+  color: #687b31;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.winner-banner > div strong {
+  font: 800 22px Manrope, sans-serif;
+}
+
+.winner-banner > b {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #e8f2cd;
+  color: #576c20;
+  font-size: 10px;
+}
+
+.offer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.offer-heading strong {
+  font: 700 14px Manrope, sans-serif;
+}
+
+.offer-heading span {
+  color: #92968e;
+  font-size: 10px;
+}
+
+.offer-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 10px;
+  border-top: 1px solid #f0f1eb;
+}
+
+.offer-winner {
+  border-radius: 10px;
+  background: #fbfcf6;
+}
+
+.store-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.store-monogram {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: #f1f0eb;
+  color: #30332e;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.store-name > div {
+  display: grid;
+  gap: 3px;
+}
+
+.store-name strong {
+  font-size: 12px;
+}
+
+.store-name small {
+  color: #93978f;
+  font-size: 9px;
+}
+
+.offer-price {
+  font: 700 14px Manrope, sans-serif;
+}
+
+.store-link {
+  padding: 8px 10px;
+  border: 1px solid #e5e7de;
+  border-radius: 8px;
+  color: #505a34;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.store-link:hover {
+  background: #f2f6e8;
+}
+
+.price-disclaimer {
+  margin: 14px 0 0;
+  color: #969991;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
 .section-heading,
 .toolbar,
 .best-offer {
