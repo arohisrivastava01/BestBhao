@@ -421,6 +421,12 @@ button {
   margin: 22px 0 20px;
 }
 
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .category-list {
   display: flex;
   gap: 7px;
