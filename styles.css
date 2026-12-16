@@ -313,6 +313,12 @@ button {
   font-weight: 800;
 }
 
+.store-monogram.amazon { background: #fff0d9; color: #b46a14; }
+.store-monogram.nykaa { background: #fde7eb; color: #c52d54; }
+.store-monogram.myntra { background: #f8e9df; color: #b75c22; }
+.store-monogram.flipkart { background: #e8f0fc; color: #2865b3; }
+.store-monogram.tira { background: #f1eafb; color: #7049a4; }
+
 .store-name > div {
   display: grid;
   gap: 3px;
