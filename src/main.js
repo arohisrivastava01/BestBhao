@@ -58,6 +58,11 @@ document.querySelector("#sort-select").addEventListener("change", event => {
   renderCatalog();
 });
 
+document.querySelector("#store-select").addEventListener("change", event => {
+  filters.store = event.target.value;
+  renderCatalog();
+});
+
 document.querySelector(".search-form").addEventListener("submit", event => {
   event.preventDefault();
   filters.query = document.querySelector("#product-search").value.trim();
@@ -85,7 +90,9 @@ document.querySelector("#product-grid").addEventListener("click", event => {
   if (event.target.closest(".clear-filters")) {
     filters.query = "";
     filters.category = "All";
+    filters.store = "all";
     document.querySelector("#product-search").value = "";
+    document.querySelector("#store-select").value = "all";
     renderCatalog();
   }
 });
