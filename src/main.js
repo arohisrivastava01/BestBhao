@@ -32,6 +32,7 @@ app.innerHTML = `
       <div class="toolbar">
         <div class="category-list" id="category-list" aria-label="Filter by category"></div>
         <div class="toolbar-actions">
+          <button class="saved-filter" id="saved-filter" type="button" aria-pressed="false">♥ Saved</button>
           <label class="sort-control">Store <select id="store-select" aria-label="Filter by store"><option value="all">All stores</option><option>Amazon</option><option>Nykaa</option><option>Myntra</option><option>Flipkart</option><option>Tira</option></select></label>
           <label class="sort-control">Sort by <select id="sort-select" aria-label="Sort products"><option value="popular">Popular</option><option value="price-low">Price: low to high</option><option value="savings">Biggest savings</option></select></label>
         </div>
