@@ -2,7 +2,7 @@ import { products } from "./products.js";
 import { productCard } from "./product-card.js";
 import { getLowestOffer, getSavings } from "./pricing.js";
 
-export const filters = { query: "", category: "All", sort: "popular" };
+export const filters = { query: "", category: "All", store: "all", sort: "popular" };
 const categories = ["All", "Skincare", "Makeup", "Fashion", "Tech"];
 
 export function renderCatalog() {
@@ -16,7 +16,9 @@ export function renderCatalog() {
   const query = filters.query.trim().toLocaleLowerCase();
   let matches = products.filter(product => {
     const matchesText = !query || `${product.name} ${product.detail} ${product.category}`.toLocaleLowerCase().includes(query);
-    return matchesText && (filters.category === "All" || product.category === filters.category);
+    const matchesCategory = filters.category === "All" || product.category === filters.category;
+    const matchesStore = filters.store === "all" || product.offers.some(([store]) => store === filters.store);
+    return matchesText && matchesCategory && matchesStore;
   });
   if (filters.sort === "price-low") matches.sort((a, b) => getLowestOffer(a)[1] - getLowestOffer(b)[1]);
   if (filters.sort === "savings") matches.sort((a, b) => getSavings(b) - getSavings(a));
