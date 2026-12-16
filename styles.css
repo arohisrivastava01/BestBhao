@@ -51,14 +51,12 @@ button {
 }
 
 .brand-mark {
-  display: inline-grid;
-  width: 30px;
-  height: 30px;
-  margin-right: 7px;
-  place-items: center;
-  border-radius: 10px;
-  background: #d7f45b;
-  font-size: 19px;
+  display: block;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  object-fit: cover;
 }
 
 .brand-dot {
