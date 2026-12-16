@@ -1,6 +1,7 @@
 import { filters, renderCatalog } from "./catalog-view.js";
 import { products } from "./products.js";
 import { comparisonContent } from "./comparison.js";
+import { toggleFavorite } from "./favorites.js";
 
 const app = document.querySelector("#app");
 
@@ -79,6 +80,12 @@ document.querySelector(".search-hint").addEventListener("click", event => {
 });
 
 document.querySelector("#product-grid").addEventListener("click", event => {
+  const favoriteButton = event.target.closest("[data-favorite]");
+  if (favoriteButton) {
+    toggleFavorite(favoriteButton.dataset.favorite);
+    renderCatalog();
+    return;
+  }
   const compareButton = event.target.closest("[data-compare]");
   if (compareButton) {
     const product = products.find(item => item.id === compareButton.dataset.compare);
